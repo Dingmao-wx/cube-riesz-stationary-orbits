@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{amsmath,amsthm,newpxmath}
+\usepackage{microtype,booktabs,array}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{143D49}
+\definecolor{link}{HTML}{12625E}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Critical points of the Riesz potential of a cube},
+  pdfsubject={Classification of stationary orbits for eight equal sources}]{hyperref}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\PDF@FinishDoc}{/Author(\@pdfauthor)}{}{}{}
+\makeatother
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Critical points of the Riesz potential of a cube}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{V_p}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\diff}{\mathrm d}
+\newcommand{\inv}{^{-q}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.4pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\color{ink}\fontsize{22}{26}\selectfont\bfseries
+Critical points of the Riesz potential\\[2pt] of a cube\par}
+\end{center}
+\vspace{4pt}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+Eight equal sources at the vertices of a cube generate exactly nineteen critical
+points for every inverse distance exponent $p>1$. The center is a strict local
+minimum. The six points toward the face centers and the twelve points toward the
+edge midpoints are nondegenerate saddles of indices one and two, respectively.
+A strict secant inequality forces all nonzero coordinates to have the same
+absolute value. We exclude the body diagonals and prove radial uniqueness by
+a one-variable calculation. We give algebraic coordinates for $p=2$ and a
+Lean~4 verification of the classification, count and Hessian signs.
+\end{quotation}
+
+\section{Stationary orbits}
+Let $\mathcal C=\{-1,1\}^3$. For $X\in\R^3\setminus\mathcal C$ put
+\[
+  D_v(X)=\|X-v\|^2,\qquad
+  \V(X)=\sum_{v\in\mathcal C}D_v(X)^{-p/2}.
+\]
+The signed permutations of the three coordinates preserve $\V$. We use the
+Morse index convention that counts negative eigenvalues of the Hessian.
+
+\begin{theorem}\label{main}
+For every real $p>1$ there are unique $u,v\in(0,1)$ for which the critical
+set of $\V$ consists of the following three orbits. All its points are
+nondegenerate.
+\end{theorem}
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Direction & Representative & Orbit size & Morse index\\
+\midrule
+Center & $(0,0,0)$ & 1 & 0\\
+Face center & $(u,0,0)$ & 6 & 1\\
+Edge midpoint & $(v,v,0)$ & 12 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For the Coulomb exponent $p=1$, Edelsbrunner, Fillmore and Oliveira
+\cite[Table~1 and Appendix~A]{EFO} discuss the degenerate center and give
+an existence argument for twelve edge equilibria using reflection symmetries.
+The change at $p=1$ is visible in the Hessian at the center. The present
+problem requires control both along and away from the symmetry lines.
+Results on restrictions to a line \cite{Duan,Oliveira} give useful context.
+We explain how the multiplicity bound in \cite{Duan} also yields the radial
+part of the argument.
+
+Write $q=1+p/2>3/2$ and define
+\begin{equation}\label{field}
+  S=\sum_v D_v\inv,\qquad
+  F=\frac1p\nabla\V=\sum_v(v-X)D_v\inv .
+\end{equation}
+At a zero of $F$, the point $X$ is a weighted average of all eight vertices
+with strictly positive weights. Hence every coordinate lies in $(-1,1)$.
+We can take $X=(x,y,z)$ with $x,y,z\ge0$. At the center, $F=0$ by symmetry. Using $\sum_v vv^{\mathsf T}=8I_3$
+and $D_v(0)=3$, differentiation gives
+\[
+ DF(0)=2q\,3^{-q-1}\sum_v vv^{\mathsf T}-S(0)I_3
+       =(2q/3-1)S(0)I_3,
+\]
+which is positive definite.
+
+\newpage
+\section{A strict angular inequality}
+For $b>0$ and $|2w|<b$, put
+\[
+  G_b(w)=(b-2w)\inv-(b+2w)\inv,\qquad J_b(w)=G_b'(w).
+\]
+The function $G_b$ is odd, and for $0<2w<b$,
+\[
+  G_b''(w)=4q(q+1)\big[(b-2w)^{-q-2}-(b+2w)^{-q-2}\big]>0 .
+\]
+Thus $G_b(w)/w$ increases strictly on $(0,b/2)$ and
+\begin{equation}\label{sec}
+  J_b(0)<G_b(w)/w<J_b(w).
+\end{equation}
+Indeed, the secant slope is the average of the strictly increasing derivative
+over $[0,w]$.
+
+For $\eps=\pm1$ set $b_\eps=3+x^2+y^2+z^2-2\eps z$ and write
+$G=\sum_\eps G_{b_\eps}$, $J=\sum_\eps J_{b_\eps}$. With $s=x+y$ and $d=x-y$,
+grouping the four choices of the first two vertex signs gives
+\begin{equation}\label{split}
+  F_1=G(s)+G(d)-xS,\qquad F_2=G(s)-G(d)-yS .
+\end{equation}
+If $x>y>0$, then $0<d<s$ and $b_\eps-2s=D_{(1,1,\eps)}>0$. Consequently
+\[
+ yF_1-xF_2=sG(d)-dG(s)<0 .
+\]
+This is impossible at a critical point. Applying the same argument to each
+pair proves that all nonzero coordinates have equal absolute value. It
+remains to consider one, two or three positive coordinates of common value $t$.
+
+\section{The body diagonals}
+At $(t,t,t)$ with $0<t<1$ denote the four squared distances by
+\[
+  a=3(1-t)^2,\quad b=3+3t^2-2t,\quad
+  c=3+3t^2+2t,\quad d=3(1+t)^2 .
+\]
+Write $A=a\inv$, $B=b\inv$, $C=c\inv$ and $D=d\inv$. Then
+$S=A+3B+3C+D$ and each component of $F$ equals
+\[
+  f(t)=(1-t)A+(1-3t)B-(1+3t)C-(1+t)D .
+\]
+Using $(1-3t)^2=3b-8$ and $(1+3t)^2=3c-8$ gives
+\begin{equation}\label{df}
+  f'(t)=(2q-1)S-16q(B/b+C/c).
+\end{equation}
+In \eqref{split} the two parameters are now $b,c$. Since $J_b(0)=4qb^{-q-1}$,
+the lower bound in \eqref{sec} yields
+\[
+  f(t)+tS=G_b(2t)+G_c(2t)>8qt(B/b+C/c).
+\]
+Combining this with \eqref{df} proves
+\[
+    \frac{\diff}{\diff t}\big[t^2f(t)\big]>(2q-3)t^2S>0.
+\]
+As $t^2f(t)$ vanishes at zero, $f(t)>0$ throughout $(0,1)$. Thus a critical
+point cannot have three nonzero coordinates.
+
+
+\newpage
+\section{One simple zero on each remaining ray}
+Take $k\in\{1,2\}$ and put the first $k$ coordinates equal to $t\in[0,1]$
+and the others equal to zero. In this section write
+\[
+ a=3+kt^2,\qquad m=a-2kt,\qquad n=a+2kt,\qquad \Delta=3-kt^2 .
+\]
+All four quantities are positive. For example, $m=3-k+k(1-t)^2$.
+The inactive components of $F$ vanish by symmetry. Each active component is
+$2^{3-k}h(t)$, where
+\begin{equation}\label{ray}
+ h(t)=(1-t)m^{-q}-(1+t)n^{-q}-2(k-1)t a^{-q}.
+\end{equation}
+For $k=2$ the last term comes from the two sign pairs with sum zero.
+
+\begin{lemma}\label{root}
+The function $h$ has exactly one zero $r$ in $(0,1)$, and $h'(r)<0$.
+\end{lemma}
+\begin{proof}
+We have $h(0)=0$, $h'(0)=k3^{-q}(4q/3-2)>0$ and $h(1)<0$.
+This proves existence. To prove uniqueness set
+\[
+  U=am-2kqt(1-t)\Delta,\quad W=an+2kqt(1+t)\Delta,\quad
+  R=\frac{U m^{-q-1}}{W n^{-q-1}} .
+\]
+Here $W>0$ and $R(0)=1$. The function $H(t)=h(t)/(t a^{-q})$ satisfies
+\begin{equation}\label{Hprime}
+ H'(t)=\frac{W n^{-q-1}}{a t^2 a^{-q}}\,(1-R(t))\qquad(0<t<1).
+\end{equation}
+In particular, $H'<0$ exactly where $R>1$. A second differentiation gives
+\begin{equation}\label{Rprime}
+ R'(t)=\left(\frac nm\right)^{q+1}
+ \frac{8k^2qt^2\Delta}{mnW^2}\,P_k(t^2),
+\end{equation}
+where
+\begin{align*}
+ P_1(X)={}&-2q^2(1-X)(3-X)^2+q(27+45X-15X^2-X^3)\\
+          &\hspace{18mm}+126+60X+14X^2,\\
+ P_2(X)={}&-4q^2(1-X)(3-2X)^2+q(-27+90X-36X^2-8X^3)\\
+          &\hspace{18mm}+90+24X+40X^2 .
+\end{align*}
+To check \eqref{Rprime}, expand
+\[
+ (U'W-UW')mn+(q+1)UW(n'm-m'n)=8k^2qt^2\Delta\,P_k(t^2).
+\]
+This polynomial identity uses no division by $U$. On $0<X<1$ each
+coefficient of $P_1$ as a polynomial in $q$ has positive derivative in $X$.
+For $P_2$, the derivatives of the quadratic and linear coefficients are at least
+$4$ and $-6$, respectively. The constant coefficient has positive derivative,
+so $P_2'(X)>4q^2-6q>0$.
+
+Let $r$ be any positive zero in $(0,1)$. Since $H$ is positive near zero,
+the mean value theorem gives $d\in(0,r)$ with $H'(d)<0$. Thus $R(d)>1=R(0)$.
+The same theorem gives $e\in(0,d)$ with $R'(e)>0$. By \eqref{Rprime} and
+strict increase of $P_k$, we have $R'>0$ on $(e,1)$. Hence $H'<0$ on $[d,1)$.
+It follows that $h'(r)<0$ and no later zero exists. This holds for every such
+$r$, proving uniqueness.
+\end{proof}
+
+\newpage
+\section{Counting and second derivatives}
+Let $u$ and $v$ be the roots in Lemma~\ref{root} for $k=1$ and $k=2$,
+respectively. The angular and diagonal arguments show that the origin
+and the signed permutations of $(u,0,0)$ and $(v,v,0)$ exhaust the stationary
+set. The three supports have different sizes. There are $3\cdot2=6$ choices
+for a signed single coordinate and $3\cdot 2^2=12$ choices for two signed
+coordinates, giving $1+6+12=19$ points.
+
+For each signed permutation matrix $Q$, equation \eqref{field} gives
+$F(QX)=QF(X)$ after relabeling the vertices. In particular,
+\[
+       DF(QX)=Q\,DF(X)\,Q^{\mathsf T}.
+\]
+It therefore suffices to treat one point per orbit. Since
+$\nabla^2\V=p\,DF$ and $p>0$, we may compute signs using $DF$.
+At either noncentral representative the radial vector with $k$ initial ones
+and all other entries zero is an eigenvector with eigenvalue
+$2^{3-k}h'(t)<0$. Each inactive axis is an eigenline by reflection symmetry.
+For an edge representative the exchange of its two active coordinates
+also makes $(1,-1,0)$ an eigenvector.
+
+\paragraph{Inactive directions.}
+Permute the coordinates so that $x=t>0$ and $y=0$. The remaining
+coordinate $z$ is either $0$ or $t$. By \eqref{split}, $tS=2G(t)$.
+Because the parameters $b_\eps$ have zero $y$-derivative at $y=0$,
+the eigenvalue in the $y$ direction satisfies
+\[
+       \partial_y F_2=2J(t)-S
+       =2\big[J(t)-G(t)/t\big]>0
+\]
+by \eqref{sec}. Both inactive directions at the face point are therefore
+positive, and the single inactive direction at the edge point is positive.
+
+\paragraph{Opposite changes in two active coordinates.}
+At $(t,t,0)$, equation \eqref{split} gives $tS=G(2t)$. Along
+$(t+\delta,t-\delta,0)$, the parameters $b_\eps$ and $S$ are even in
+$\delta$. Differentiating $F_1$ at $\delta=0$ gives the eigenvalue
+\[
+        2J(0)-S=2\big[J(0)-G(2t)/(2t)\big]<0 .
+\]
+Together with the center calculation this proves Theorem~\ref{main}.
+In particular, for the negative gradient flow the center is a sink and
+the two saddle orbits have unstable dimensions one and two.
+
+\paragraph{An alternative radial argument.}
+For comparison, the bounds of Duan \cite{Duan} and Oliveira \cite{Oliveira}
+involve the number of distinct squared-distance profiles along a line.
+The face line has two profiles and the edge line has three. All have
+strictly positive minimum squared distance. Thus Duan's smooth case
+\cite[Theorem~2.1]{Duan} bounds the zeros of the restricted derivative,
+counting multiplicity, by three and five, respectively. This derivative
+is a positive multiple of the odd function $h$. Its simple zero at $0$
+leaves total positive multiplicity at most one and two, respectively.
+The signs near $0$ and at $1$ force odd multiplicity in $(0,1)$, so in
+either case there is one simple zero there. This recovers Lemma~\ref{root}.
+The proof in Section~4 uses only elementary differentiation and the mean
+value theorem.
+
+\newpage
+\section{The inverse-square potential}
+\begin{corollary}\label{two}
+For $p=2$ the face coordinate is $u=\sqrt{2\sqrt3-3}$. The edge coordinate
+is $v=\sqrt X$, where $X$ is the unique root in $(0,1)$ of
+\[
+    27+72X-104X^2-32X^3-16X^4=0.
+\]
+\end{corollary}
+\begin{proof}
+Here $q=2$. Write $X=t^2$ and let $a,m,n$ have the meanings in Section~4.
+Clearing the denominators of \eqref{ray} gives
+\begin{align*}
+  k=1\colon\quad h(t)&=\frac{2t}{m^2n^2}\,(3-6X-X^2),\\
+  k=2\colon\quad h(t)&=\frac{4t}{a^2m^2n^2}\,
+       (27+72X-104X^2-32X^3-16X^4).
+\end{align*}
+The prefactors are positive on $(0,1)$. The positive quadratic root is
+$2\sqrt3-3$. For the quartic, use Lemma~\ref{root} and the bijection
+$t\mapsto t^2$ of $(0,1)$ onto itself.
+\end{proof}
+
+\section{Formal verification}
+The accompanying \code{Cube.lean} uses real powers of squared distances.
+Its predicate \code{Stationary} excludes precisely the eight sources and
+requires the three partial derivatives of \code{V} to vanish. The potential
+is smooth off the sources, so this is the usual critical-point condition.
+All names in the table belong to the namespace \code{Cube}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.43\linewidth}p{.53\linewidth}@{}}
+\toprule
+Lean declarations & Mathematical content\\
+\midrule
+\code{partialV}, \code{equilibrium} & Derivatives and the field in \eqref{field}\\
+\code{secant\_inc}, \code{equal\_coords} & Reduction to equal nonzero magnitudes\\
+\code{diagonal\_positive} & Strict outward component on the body diagonal\\
+\code{polynomial\_certificate}, \code{ray\_unique} & Identity in \eqref{Rprime} and Lemma~\ref{root}\\
+\code{classification}, \code{count} & Exact point set and finite cardinalities\\
+\code{morse}, \code{inverseSquare} & Signed eigenvalues at representatives and Corollary~\ref{two}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The predicate \code{Eigen} gives the three componentwise directional
+derivatives of $F$ along a specified vector. The theorem \code{morse}
+supplies three orthogonal eigenvectors and their eigenvalue signs for
+each representative. Signed permutations transport the resulting bases
+to every orbit member. The code uses the direct proof of Lemma~\ref{root}.
+
+\begin{thebibliography}{3}
+\small
+\bibitem{Duan} X. Duan, Critical points of line restrictions of signed point-charge
+potentials, \href{https://arxiv.org/abs/2608.28376v2}{arXiv:2608.28376v2} (2026).
+\bibitem{EFO} H. Edelsbrunner, C. D. Fillmore and G. Oliveira,
+Counting equilibria of the electrostatic potential,
+\emph{Proc. London Math. Soc.} \textbf{132} (2026), e70163.
+\href{https://doi.org/10.1112/plms.70163}{doi:10.1112/plms.70163}.
+\bibitem{Oliveira} G. Oliveira, Critical points of point charge potentials along lines,
+\href{https://arxiv.org/abs/2609.00336}{arXiv:2609.00336} (2026).
+\end{thebibliography}
+\end{document}
